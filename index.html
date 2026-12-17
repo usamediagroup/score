@@ -189,8 +189,7 @@
 <script>
 (() => {
   // ====== SETTINGS ======
-  const LEAD_EMAIL = 'usavibes410@gmail.com';          // where leads go (FormSubmit)
-  const ENDPOINT = 'https://formsubmit.co/ajax/' + LEAD_EMAIL;
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycby5Ayk8HjMpg1eF5JY64xy74nD0mSCY1YPiMXn_Ge_Q93JPVYkJhSXjSg6bS7FpQ4k1Xg/exec';   // Google Apps Script web app → sheet "Quiz Leads" + email
 
   // ====== NICHES ======
   // who: plural label · cust: customer word · book: the action a customer takes online
@@ -370,8 +369,10 @@
     Object.keys(r.pct).forEach(a => payload['Area · ' + AREAS[a]] = r.pct[a] + '%');
     Q.forEach(q => payload['Q · ' + q.t] = answers[q.id].label);
     try {
-      await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload)});
-    } catch(err) { /* still show the result; lead may be lost */ console.warn('lead send failed', err); }
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+      await fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload), signal: ctl.signal});
+      clearTimeout(t);
+    } catch(err) { /* still show the result */ console.warn('lead send failed', err); }
     renderResult(r, name);
   };
 
