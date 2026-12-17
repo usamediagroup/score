@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Marketing Score | USA Media Group</title>
+<meta name="description" content="Take a free 2-minute test and get your local business marketing score out of 100, with the red zones that cost you customers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d1b2e; --navy-2:#16294a; --ink:#0f172a; --muted:#5b6476; --line:#e3e7ee;
+    --bg:#f5f7fb; --card:#fff; --red:#d7263d; --red-soft:#fde8eb; --amber:#e8a20c; --amber-soft:#fdf3dc;
+    --green:#17a35a; --green-soft:#e3f6ec; --blue:#1f5fd6; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;flex-direction:column}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:15px}
+  .brand .flag{width:28px;height:20px;border-radius:3px;background:
+      linear-gradient(var(--red) 0 0) 0 0/100% 14.3% no-repeat,
+      linear-gradient(var(--red) 0 0) 0 28.6%/100% 14.3% no-repeat,
+      linear-gradient(var(--red) 0 0) 0 57.2%/100% 14.3% no-repeat,
+      linear-gradient(var(--red) 0 0) 0 85.8%/100% 14.3% no-repeat,#fff;position:relative;overflow:hidden}
+  .brand .flag:after{content:"";position:absolute;left:0;top:0;width:45%;height:57%;background:var(--navy-2)}
+  .tag{font-size:12px;color:#aab6cc;font-weight:500}
+  main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:20px 18px 40px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);padding:26px 22px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:6px 10px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+  h2{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+  p.lead{font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:20px}
+  ul.points{list-style:none;margin:0 0 22px;display:grid;gap:10px}
+  ul.points li{display:flex;gap:10px;font-size:15px;line-height:1.4}
+  ul.points li:before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2317a35a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:16px 18px;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;transition:transform .08s ease,background .15s ease;text-decoration:none}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:#bf1f34}
+  .btn-ghost{background:transparent;color:var(--muted);font-weight:600}
+  .btn-dark{background:var(--navy);color:#fff}
+  .fine{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.45}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .progress > i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s ease}
+  .step{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:18px;display:flex;justify-content:space-between}
+  .q-help{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.45}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:15px 14px;font:500 15.5px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .12s ease,background .12s ease}
+  .opt:hover{border-color:#b9c2d3}
+  .opt .dot{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid #c3cad8}
+  .opt.sel{border-color:var(--red);background:#fff7f8}
+  .opt.sel .dot{border-color:var(--red);background:radial-gradient(var(--red) 0 45%,transparent 50%)}
+  .back{background:none;border:0;color:var(--muted);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;margin-top:16px;padding:6px 0}
+  .hook{text-align:center}
+  .hook .big{font-size:44px;margin-bottom:6px}
+  .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .yn .no{background:#eef1f6;color:var(--muted)}
+  label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+  input{width:100%;font:500 16px Inter,system-ui,sans-serif;padding:14px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+  input:focus{border-color:var(--blue)}
+  input.bad{border-color:var(--red)}
+  .err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+  .lock{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:12px}
+  .score-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:8px}
+  .gauge{position:relative;width:190px;height:190px;margin:6px 0 10px}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge .num b{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .gauge .num span{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px}
+  .verdict{font-size:15px;line-height:1.5;color:var(--muted);max-width:440px}
+  .verdict strong{color:var(--ink)}
+  .areas{display:grid;gap:14px;margin:22px 0 8px}
+  .area-top{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:600;margin-bottom:6px}
+  .pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase}
+  .pill.r{background:var(--red-soft);color:var(--red)} .pill.y{background:var(--amber-soft);color:#a26f00} .pill.g{background:var(--green-soft);color:var(--green)}
+  .bar{height:10px;background:#eef1f6;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .fixes{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+  .fix{display:flex;gap:12px;margin-bottom:16px}
+  .fix .n{flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .fix h3{font-size:15.5px;font-weight:700;margin-bottom:3px}
+  .fix p{font-size:14px;line-height:1.5;color:var(--muted)}
+  .callbox{margin-top:22px;background:var(--navy);color:#fff;border-radius:14px;padding:20px}
+  .callbox h3{font-size:17px;margin-bottom:6px}
+  .callbox p{font-size:14px;line-height:1.5;color:#c6d0e2;margin-bottom:14px}
+  .callbox .btn{background:#fff;color:var(--navy)}
+  .proof{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .proof b{color:var(--ink)}
+  .hidden{display:none !important}
+  .fade{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
+  @media (min-width:600px){ main{padding-top:40px} .card{padding:34px 34px} h1{font-size:32px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="flag" aria-hidden="true"></span>USA MEDIA GROUP</div>
+  <div class="tag">Denver, CO</div>
+</header>
+
+<main>
+  <!-- START -->
+  <section id="s-start" class="card">
+    <span class="eyebrow" id="start-eyebrow">Free · 2 minutes</span>
+    <h1 id="start-title">What's your marketing score?</h1>
+    <p class="lead" id="start-lead"></p>
+    <ul class="points">
+      <li>Your marketing score out of 100</li>
+      <li>The red zones that cost you customers right now</li>
+      <li>3 specific fixes for your type of business</li>
+    </ul>
+    <button class="btn btn-primary" id="start-btn">Start the test →</button>
+    <p class="fine">11 quick questions · No sign-up to start</p>
+  </section>
+
+  <!-- QUESTION -->
+  <section id="s-q" class="card hidden">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="step"><span id="step-n"></span><span id="step-area"></span></div>
+    <h2 id="q-title"></h2>
+    <p class="q-help" id="q-help"></p>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back-btn">← Back</button>
+  </section>
+
+  <!-- HOOK -->
+  <section id="s-hook" class="card hidden hook">
+    <div class="big">📊</div>
+    <h2>Your score is ready.</h2>
+    <p class="lead" style="margin:8px 0 0">If we show you exactly what to fix, do you want our help fixing it?</p>
+    <div class="yn">
+      <button class="btn btn-primary" data-help="yes">Yes, I want help</button>
+      <button class="btn no" data-help="no">Just the score</button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="s-contact" class="card hidden">
+    <h2>Where should we send your full report?</h2>
+    <p class="q-help" id="contact-help">Your score shows on the next screen. We'll also send the full breakdown.</p>
+    <form id="lead-form" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" placeholder="John Smith">
+      <label for="f-biz">Business name</label>
+      <input id="f-biz" name="business" autocomplete="organization" placeholder="Your business">
+      <label for="f-phone">Phone</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(303) 555-0123">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@business.com">
+      <div class="err" id="f-err"></div>
+      <button class="btn btn-primary" type="submit" id="submit-btn">Show my score →</button>
+      <div class="lock">🔒 We never share your info. No spam.</div>
+    </form>
+  </section>
+
+  <!-- RESULT -->
+  <section id="s-result" class="card hidden">
+    <div class="score-wrap">
+      <span class="eyebrow" id="res-eyebrow"></span>
+      <div class="gauge">
+        <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true">
+          <circle cx="95" cy="95" r="80" fill="none" stroke="#eef1f6" stroke-width="16"/>
+          <circle id="gauge-arc" cx="95" cy="95" r="80" fill="none" stroke="#d7263d" stroke-width="16" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/>
+        </svg>
+        <div class="num"><b id="score-num">0</b><span>out of 100</span></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+    <div class="areas" id="areas"></div>
+    <div class="fixes">
+      <h2 style="font-size:18px;margin-bottom:14px">Your top 3 fixes</h2>
+      <div id="fixes"></div>
+    </div>
+    <div class="callbox">
+      <h3 id="call-title">Jake will call you shortly</h3>
+      <p id="call-text"></p>
+      <a class="btn" href="tel:+17868987376">📞 Call now: (786) 898-7376</a>
+    </div>
+    <div class="proof"><span><b>450K</b> followers on our own pages</span><span><b>100M+</b> views in 12 months</span></div>
+  </section>
+</main>
+<footer>USA Media Group · Denver media & production agency</footer>
+
+<script>
+(() => {
+  // ====== SETTINGS ======
+  const LEAD_EMAIL = 'usavibes410@gmail.com';          // where leads go (FormSubmit)
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + LEAD_EMAIL;
+
+  // ====== NICHES ======
+  // who: plural label · cust: customer word · book: the action a customer takes online
+  const NICHES = {
+    auto:     {who:'Auto Repair & Body Shops', short:'auto shop', cust:'customers', book:'book a repair or get a quote',
+               nq:{t:'Do you show your work on video — repairs, before/after, the shop?', h:'People trust a shop they can see before they hand over their keys.',
+                   o:['No, never','A few photos','Some videos, not regular','Yes, every week']},
+               fx:{content:'Film one repair or before/after every week. A 30-second "here\'s what we found under the hood" clip builds more trust than any coupon.',
+                   rep:'Text every customer a review link the day you hand back the keys. Shops with hundreds of fresh Google reviews win the "near me" search.',
+                   conv:'Put a "Get a quote in 60 seconds" button with photo upload on your site and Google profile. Most drivers won\'t call during work hours.',
+                   ads:'Run Google and Meta ads only around high-value jobs (collision, brakes, transmissions) and track cost per booked job, not clicks.',
+                   ret:'Send oil-change and seasonal reminders by text. Your past customers are the cheapest repeat jobs you will ever get.'}},
+    detailing:{who:'Detailing & Ceramic Coating Shops', short:'detailing shop', cust:'clients', book:'book a detail or coating',
+               nq:{t:'Do you post before/after transformation videos?', h:'Detailing is the most visual service there is. The video sells the job.',
+                   o:['No, never','Photos only','Sometimes','Yes, every week']},
+               fx:{content:'Post a before/after transformation 3 times a week. Paint correction and interior resets are made for Reels and TikTok.',
+                   rep:'Ask for a review at pickup while the client is staring at their shiny car, and send the link right then.',
+                   conv:'Let people book online with package prices visible. "Call for pricing" loses most of your night-time traffic.',
+                   ads:'Target new-car owners and luxury models nearby with coating offers, and track cost per booked coating job.',
+                   ret:'Sell maintenance plans and text a reminder every 6–8 weeks. Coating clients should become monthly revenue.'}},
+    gym:      {who:'Gyms, Studios & Martial Arts', short:'gym', cust:'members', book:'book a free trial class',
+               nq:{t:'Do you promote an intro offer or free trial online?', h:'A clear first step turns followers into people walking through your door.',
+                   o:['No intro offer','We have one, rarely promote it','Promoted sometimes','Promoted every week']},
+               fx:{content:'Post class clips, member transformations and coach tips 3+ times a week. People join a gym after they feel the vibe on their phone.',
+                   rep:'Ask members for a review after their 3rd visit, when they are most excited, and make it one tap.',
+                   conv:'Put "Book your free trial" on your bio, Google profile and site, with online booking. No forms that wait a day for a reply.',
+                   ads:'Run one simple intro offer (a free week or a discounted first month) to people within 5 miles, and track cost per trial booked.',
+                   ret:'Text no-shows and members who skip 2 weeks. Keeping a member is far cheaper than finding a new one.'}},
+    sports:   {who:'Youth Sports Clubs & Teams', short:'club', cust:'families', book:'sign up for a tryout or camp',
+               nq:{t:'Do parents and players see highlights and game clips online?', h:'Families pick clubs that look serious, active and proud of their players.',
+                   o:['No, almost nothing','Scores and photos only','Some clips','Highlights every week']},
+               fx:{content:'Post player highlights, practice clips and game-day reels every week. Parents share them, and that is free reach to other families.',
+                   rep:'Ask parents for a Google review at the end of each season. Families compare clubs on reviews before tryouts.',
+                   conv:'Make tryout and camp sign-up one link with dates and price, in your bio and on Google. Parents sign up at 10 pm, not by phone.',
+                   ads:'Before each tryout or camp, run ads to parents within 10 miles with a highlight reel, and track cost per registration.',
+                   ret:'Keep current families with a season recap video and early re-registration offers. Re-signing beats recruiting.'}},
+    beauty:   {who:'Med Spas, Dental & Clinics', short:'practice', cust:'patients', book:'book a consultation or appointment',
+               nq:{t:'Do you show results and treatments on video?', h:'Patients book the provider they already trust from their feed.',
+                   o:['No, never','Photos only','Sometimes','Yes, every week']},
+               fx:{content:'Post treatment walkthroughs, provider Q&As and results (with consent) every week. Faces and voices build trust before the first visit.',
+                   rep:'Send a review request the evening after each visit. Patients choose providers on Google stars and recent reviews.',
+                   conv:'Offer online booking for consults with clear first-visit pricing. A phone-only front desk loses after-hours searches.',
+                   ads:'Run ads for one high-value treatment at a time to women and men within 10 miles, tracking cost per booked consult.',
+                   ret:'Set up rebooking reminders (cleanings, Botox, facials). Most of your revenue should come back on autopilot.'}},
+    food:     {who:'Restaurants, Breweries & Cafés', short:'restaurant', cust:'guests', book:'reserve a table or order',
+               nq:{t:'Do you post your food, drinks and behind-the-scenes on video?', h:'People decide where to eat tonight by scrolling.',
+                   o:['No, never','Photos only','Sometimes','Yes, every week']},
+               fx:{content:'Post the hero dish, the pour, the kitchen and the crowd 3+ times a week. Short food videos are the #1 reason locals try a new spot.',
+                   rep:'Put a review QR code on the check and train staff to mention it. Ratings drive "near me" traffic every night.',
+                   conv:'Put reservations and online ordering one tap away from your bio and Google profile.',
+                   ads:'Promote events, happy hour and new menu items to people within 3–5 miles, timed for Thursday to Saturday.',
+                   ret:'Collect emails or phone numbers for a birthday and events list. Regulars are your best marketing channel.'}},
+    home:     {who:'Home Service Pros', short:'company', cust:'customers', book:'request an estimate',
+               nq:{t:'Do you show finished projects on video?', h:'Roofing, garage doors, windows, remodeling, cleaning, landscaping: the result sells the job.',
+                   o:['No, never','Photos only','Sometimes','Yes, every week']},
+               fx:{content:'Film every finished job: a 20-second before/after or walkthrough. Homeowners hire who they have seen do great work.',
+                   rep:'Text a review link when you finish every job. Homeowners pick contractors on Google reviews and recent photos.',
+                   conv:'Add "Get a free estimate" with a short form and photo upload, and answer it in minutes, not days.',
+                   ads:'Run Google Local Services and Meta ads in your best zip codes, tracking cost per booked estimate.',
+                   ret:'Send seasonal check-up reminders to past clients and ask for referrals. Repeat and referral jobs have zero ad cost.'}},
+    services: {who:'Local Service Businesses', short:'business', cust:'clients', book:'book a call or appointment',
+               nq:{t:'Do you share expert tips or explainers on video?', h:'Accountants, lawyers, pest control, agencies: expertise on camera builds trust fast.',
+                   o:['No, never','Rarely','Sometimes','Yes, every week']},
+               fx:{content:'Post one short tip or myth-buster every week. When people need your service, they call the expert they already know.',
+                   rep:'Ask every happy client for a Google review with a one-tap link. It is the first thing new clients check.',
+                   conv:'Let people book a free 15-minute call online. Contact forms that get answered tomorrow lose the client today.',
+                   ads:'Run search ads on your highest-value service only, and track cost per booked consultation.',
+                   ret:'Stay in touch with past clients by email or text a few times a year. Referrals come from people who remember you.'}}
+  };
+  const params = new URLSearchParams(location.search);
+  const nicheKey = NICHES[params.get('niche')] ? params.get('niche') : 'services';
+  const N = NICHES[nicheKey];
+  const src = params.get('src') || 'direct';
+
+  // ====== QUESTIONS ======
+  // area: content | rep | conv | ads | ret | null (profile, not scored). Points per option index.
+  const P = [0,3,7,10];
+  const Q = [
+    {id:'revenue', area:null, t:'Roughly, what does your business bring in per year?', h:'This helps us compare you with similar businesses. It stays private.',
+     o:['Under $250K','$250K – $1M','$1M – $3M','Over $3M']},
+    {id:'source', area:null, t:`How do most new ${N.cust} find you today?`, h:'Pick the biggest one.',
+     o:['Word of mouth','Google search / Maps','Social media','Paid ads']},
+    {id:'videos', area:'content', t:'How often do you post short videos (Reels, TikTok, Shorts)?', h:'Short video is where local customers discover businesses now.',
+     o:['Never','A few times a month','1–2 times a week','3+ times a week']},
+    {id:'maker', area:'content', t:'Who makes your content?', h:'',
+     o:['Nobody, really','The owner, when there\'s time','A staff member','A dedicated pro or agency']},
+    {id:'niche', area:'content', t:N.nq.t, h:N.nq.h, o:N.nq.o},
+    {id:'reviews', area:'rep', t:'How many Google reviews do you have?', h:'',
+     o:['Under 25','25 – 100','100 – 300','300+']},
+    {id:'askrev', area:'rep', t:`Do you ask every happy ${N.cust.replace(/s$/,'')} for a review?`, h:'',
+     o:['Never','Sometimes','Usually','Yes, automatically']},
+    {id:'booking', area:'conv', t:`Can someone ${N.book} online in under a minute?`, h:'Think of someone on their phone at 10 pm.',
+     o:['No','Only by phone','Form, we reply later','Yes, instantly online']},
+    {id:'speed', area:'conv', t:'How fast do you reply to a new inquiry?', h:'Calls, DMs, website forms.',
+     o:['Next day or later','Same day','Within an hour','Within minutes']},
+    {id:'ads', area:'ads', t:'Do you run paid ads, and do you know what a new customer costs you?', h:'',
+     o:['No ads, no idea','Tried ads, didn\'t work','Boost posts, rough idea','Ongoing ads, tracked']},
+    {id:'followup', area:'ret', t:`Do you follow up with past ${N.cust}?`, h:'Reminders, offers, newsletters, texts.',
+     o:['Never','Once in a while','Email list','Automated texts / offers']}
+  ];
+  const AREAS = {content:'Video & content', rep:'Reviews & reputation', conv:'Booking & response speed', ads:'Ads & tracking', ret:'Repeat customers'};
+  const AREA_MAX = {}; Q.forEach(q => { if(q.area) AREA_MAX[q.area] = (AREA_MAX[q.area]||0) + 10; });
+
+  const answers = {};
+  let idx = 0, wantsHelp = '';
+  const $ = id => document.getElementById(id);
+  const show = id => { ['s-start','s-q','s-hook','s-contact','s-result'].forEach(s => $(s).classList.add('hidden')); const el=$(id); el.classList.remove('hidden'); el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); window.scrollTo({top:0,behavior:'smooth'}); };
+
+  // start screen copy
+  $('start-eyebrow').textContent = 'Free · 2 minutes · Denver ' + N.who;
+  $('start-title').textContent = `What's your ${N.short}'s marketing score?`;
+  $('start-lead').textContent = `Answer 11 quick questions and see how your ${N.short} compares to the businesses winning the most ${N.cust} online.`;
+  document.title = `Marketing Score for ${N.who} | USA Media Group`;
+
+  function renderQ(){
+    const q = Q[idx];
+    $('bar').style.width = ((idx) / Q.length * 100) + '%';
+    $('step-n').textContent = `Question ${idx+1} of ${Q.length}`;
+    $('step-area').textContent = q.area ? AREAS[q.area] : 'About you';
+    $('q-title').textContent = q.t;
+    $('q-help').textContent = q.h || '';
+    $('q-help').classList.toggle('hidden', !q.h);
+    const box = $('opts'); box.innerHTML = '';
+    q.o.forEach((label, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (answers[q.id] && answers[q.id].i === i ? ' sel' : '');
+      b.innerHTML = '<span class="dot"></span><span></span>';
+      b.lastChild.textContent = label;
+      b.onclick = () => {
+        answers[q.id] = {i, label};
+        [...box.children].forEach(c => c.classList.remove('sel')); b.classList.add('sel');
+        setTimeout(() => { idx++; if(idx < Q.length){ renderQ(); show('s-q'); } else { $('bar').style.width='100%'; show('s-hook'); } }, 220);
+      };
+      box.appendChild(b);
+    });
+    $('back-btn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  }
+  $('start-btn').onclick = () => { idx = 0; renderQ(); show('s-q'); };
+  $('back-btn').onclick = () => { if(idx > 0){ idx--; renderQ(); show('s-q'); } };
+  document.querySelectorAll('[data-help]').forEach(b => b.onclick = () => {
+    wantsHelp = b.dataset.help;
+    $('contact-help').textContent = wantsHelp === 'yes'
+      ? 'Your score shows on the next screen. Jake from our team will call to walk you through the fixes. Free, 15 minutes.'
+      : 'Your score shows on the next screen. We\'ll also send the full breakdown.';
+    show('s-contact');
+  });
+
+  function compute(){
+    const area = {}; let total = 0, max = 0;
+    Q.forEach(q => { if(!q.area) return; const p = P[answers[q.id].i]; area[q.area] = (area[q.area]||0) + p; total += p; max += 10; });
+    const pct = {}; Object.keys(area).forEach(a => pct[a] = Math.round(area[a] / AREA_MAX[a] * 100));
+    return {score: Math.round(total / max * 100), pct};
+  }
+
+  $('lead-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $('f-name').value.trim(), biz = $('f-biz').value.trim(), phone = $('f-phone').value.trim(), email = $('f-email').value.trim();
+    ['f-name','f-biz','f-phone','f-email'].forEach(i => $(i).classList.remove('bad'));
+    let bad = [];
+    if(!name) bad.push('f-name');
+    if(!biz) bad.push('f-biz');
+    if(phone.replace(/\D/g,'').length < 10) bad.push('f-phone');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.push('f-email');
+    if(bad.length){ bad.forEach(i => $(i).classList.add('bad')); $('f-err').textContent = 'Please fill in all fields (phone with area code).'; $(bad[0]).focus(); return; }
+    $('f-err').textContent = '';
+    const btn = $('submit-btn'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+    const r = compute();
+    const reds = Object.keys(r.pct).filter(a => r.pct[a] < 40).map(a => AREAS[a]);
+    const payload = {
+      _subject: `🔥 New quiz lead: ${biz} (${N.who}) — score ${r.score}/100${wantsHelp==='yes' ? ' — WANTS HELP' : ''}`,
+      _template: 'table', _captcha: 'false',
+      'Wants help': wantsHelp === 'yes' ? 'YES — call now' : 'No, just the score',
+      Name: name, Business: biz, Phone: phone, Email: email,
+      Niche: N.who, Score: r.score + ' / 100', 'Red zones': reds.join(', ') || 'none',
+      Source: src
+    };
+    Object.keys(r.pct).forEach(a => payload['Area · ' + AREAS[a]] = r.pct[a] + '%');
+    Q.forEach(q => payload['Q · ' + q.t] = answers[q.id].label);
+    try {
+      await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload)});
+    } catch(err) { /* still show the result; lead may be lost */ console.warn('lead send failed', err); }
+    renderResult(r, name);
+  };
+
+  function renderResult(r, name){
+    const s = r.score;
+    const color = s < 40 ? '#d7263d' : s < 70 ? '#e8a20c' : '#17a35a';
+    $('res-eyebrow').textContent = `${N.who} · Marketing Score`;
+    const sorted = Object.keys(r.pct).sort((a,b) => r.pct[a] - r.pct[b]);
+    const weakest = sorted.filter(a => r.pct[a] < 70).map(a => AREAS[a].toLowerCase());
+    const first = name.split(' ')[0];
+    $('verdict').innerHTML = '';
+    const v = document.createElement('span');
+    if(s < 40) v.innerHTML = `<strong>${esc(first)}, you're losing ${esc(N.cust)} every week</strong> to competitors who show up better online. The good news: the biggest gaps are the fastest to fix.`;
+    else if(s < 70) v.innerHTML = `<strong>${esc(first)}, you've got a base, but there are clear leaks.</strong> Fixing your weakest areas is the quickest way to more ${esc(N.cust)}.`;
+    else v.innerHTML = `<strong>${esc(first)}, you're ahead of most ${esc(N.who.toLowerCase())}.</strong> Now it's about scaling what works without burning your time.`;
+    $('verdict').appendChild(v);
+    // areas
+    const box = $('areas'); box.innerHTML = '';
+    Object.keys(AREAS).forEach(a => {
+      const p = r.pct[a], cls = p < 40 ? 'r' : p < 70 ? 'y' : 'g', lab = p < 40 ? 'Red zone' : p < 70 ? 'Needs work' : 'Strong';
+      const c = p < 40 ? '#d7263d' : p < 70 ? '#e8a20c' : '#17a35a';
+      const d = document.createElement('div');
+      d.innerHTML = `<div class="area-top"><span>${AREAS[a]}</span><span class="pill ${cls}">${lab} · ${p}%</span></div><div class="bar"><i style="background:${c}" data-w="${Math.max(p,4)}%"></i></div>`;
+      box.appendChild(d);
+    });
+    // fixes: 3 weakest areas
+    const fx = $('fixes'); fx.innerHTML = '';
+    // we sell video: if content is weak, it is always fix #1
+    const order = r.pct.content < 70 ? ['content', ...sorted.filter(a => a !== 'content')] : sorted;
+    order.slice(0,3).forEach((a, i) => {
+      const d = document.createElement('div'); d.className = 'fix';
+      d.innerHTML = `<div class="n">${i+1}</div><div><h3>${AREAS[a]}</h3><p></p></div>`;
+      d.querySelector('p').textContent = N.fx[a];
+      fx.appendChild(d);
+    });
+    if(wantsHelp === 'yes'){
+      $('call-title').textContent = 'Jake will call you shortly';
+      $('call-text').textContent = `We'll walk you through these fixes for your ${N.short} in a free 15-minute call. Can't wait? Call us now.`;
+    } else {
+      $('call-title').textContent = Object.values(r.pct).some(p => p < 40) ? 'Want help fixing your red zones?' : 'Want to grow even faster?';
+      $('call-text').textContent = `We create short-form video and run marketing for Denver ${N.who.toLowerCase()}. A free 15-minute call will show you where to start.`;
+    }
+    show('s-result');
+    requestAnimationFrame(() => setTimeout(() => {
+      const arc = $('gauge-arc'); arc.style.stroke = color; arc.style.strokeDashoffset = 502.65 * (1 - s/100);
+      box.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w);
+      let n = 0; const t = setInterval(() => { n = Math.min(s, n + Math.max(1, Math.round(s/40))); $('score-num').textContent = n; if(n >= s) clearInterval(t); }, 25);
+    }, 150));
+  }
+  function esc(t){ const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+})();
+</script>
+</body>
+</html>
